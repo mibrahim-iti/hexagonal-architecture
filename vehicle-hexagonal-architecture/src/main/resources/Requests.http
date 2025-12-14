@@ -1,0 +1,25 @@
+### Create new vehicle
+POST http://localhost:8080/api/vehicles HTTP/2
+Content-Type: application/json
+
+{
+  "chassis": "HP7A1CTLT5X1Y40ZZ",
+  "make": "string",
+  "model": 1900,
+  "bodyType": "VAN",
+  "active": true
+}
+
+### Get vehicle by ID
+
+GET http://localhost:8080/api/vehicles/d9659173-6594-4515-bf42-3f90e8bfcc00 HTTP/2
+Accept: application/json
+
+### Get paginated vehicles
+
+GET http://localhost:8080/api/vehicles HTTP/2
+Accept: application/json
+
+### Delete vehicle by ID
+
+DELETE http://localhost:8080/api/vehicles/d9659173-6594-4515-bf42-3f90e8bfcc00 HTTP/2
