@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  http2:
+    enabled: true
+# keytool -genkeypair -alias tomcat -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore keystore.p12 -validity 3650
+#
+#  ssl:
+#    enabled: true
+#    key-store: classpath:keystore.p12
+#    key-store-password: changeit
+#    key-store-type: PKCS12
+#    key-alias: tomcat
+
+spring:
+  application.name: vehicle-hexagonal-app
+  datasource:
+    url: jdbc:h2:mem:vehicledb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate.ddl-auto: update
+  h2:
+    console.enabled: true
+    console.path: /h2-console
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    prometheus:
+      access: read_only
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging.level.org.hibernate.SQL: DEBUG
+
+swagger-ui:
+  info:
+    title: Non Hexagonal Vehicle API
+    description: Non Hexagonal Vehicle API.
+    version: 1.0
+  contact:
+    name: Mohamed Ibrahim Ali
+    email: mibrahim.iti@gmail.com
+    url: https://www.linkedin.com/in/mohamed-ibrahim-ali/
